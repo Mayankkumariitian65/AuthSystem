@@ -12,16 +12,20 @@ const app = express();
 // Allowed Frontend URLs
 const allowedOrigins = [
   "http://localhost:5173",
-  process.env.CLIENT_URL,
+  process.env.CLIENT_URL?.trim().replace(/\/+$/, ""),
 ].filter(Boolean);
 
-// Middleware
+// CORS Middleware
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
+      const normalizedOrigin = origin?.replace(/\/+$/, "");
+
+      if (!origin || allowedOrigins.includes(normalizedOrigin)) {
         callback(null, true);
       } else {
+        console.error("Blocked CORS origin:", origin);
+        console.log("Allowed origins:", allowedOrigins);
         callback(new Error("Not allowed by CORS"));
       }
     },
