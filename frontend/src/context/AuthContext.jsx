@@ -1,9 +1,10 @@
-// Authentication context will be added in the next development phase.
 
 import { createContext, useContext, useState } from "react";
 import axios from "axios";
 
 const AuthContext = createContext();
+
+const API_URL = import.meta.env.VITE_API_URL;
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(() => {
@@ -17,7 +18,7 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     const response = await axios.post(
-      "http://localhost:5000/api/auth/login",
+      `${API_URL}/api/auth/login`,
       { email, password }
     );
 
